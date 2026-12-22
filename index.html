@@ -287,6 +287,7 @@ function startApp(DATA) {
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'
   };
   const FIELDS = [
+    { match: "אשפה ביתית", group: "schedule", color: "#1E6B52", icon: "bin", first: true },   // first = shown at the top of its group
     { match: "גזם",        group: "schedule", color: "#5E8C3A", icon: "branch" },
     { match: "ניקיון",     group: "schedule", color: "#4A6B8A", icon: "broom" },
     { match: "פח כתום",    group: "schedule", color: "#D2661A", icon: "bin" },
@@ -445,7 +446,7 @@ function startApp(DATA) {
     columns.forEach((title, i) => {
       if (i === streetCol) return;
       const f = fieldFor(title);
-      (byGroup[f.group] = byGroup[f.group] || []).push({ title, f, value: s.cells[i] });
+      (byGroup[f.group] = byGroup[f.group] || [])[f.first ? "unshift" : "push"]({ title, f, value: s.cells[i] });
     });
 
     GROUPS.forEach(g => {
